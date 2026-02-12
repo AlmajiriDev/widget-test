@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Widget – Popup</title>
+</head>
+<body>
+  <h1>Book via Popup</h1>
+  <button id="book-btn" type="button">Book Appointment</button>
+
+  <script src="https://widgets.staging.withinehr.com/loader.min.js"></script>
+  <script>
+    function openPopup() {
+      if (window.WithinWidget) {
+        window.WithinWidget.init({
+          mode: 'popup',
+          practiceSlug: 'dev-clinic-weqegh',
+          widgetUrl: 'https://widgets.staging.withinehr.com'
+        });
+      } else {
+        setTimeout(openPopup, 50);
+      }
+    }
+    document.getElementById('book-btn').addEventListener('click', openPopup);
+  </script>
+</body>
+</html>

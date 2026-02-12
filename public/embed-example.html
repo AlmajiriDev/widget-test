@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Widget – Embed</title>
+  <style>
+    #appointment-widget { min-height: 600px; border: 1px solid #eee; }
+  </style>
+</head>
+<body>
+  <h1>Schedule Inline</h1>
+  <div id="appointment-widget"></div>
+
+  <script src="https://widgets.staging.withinehr.com/loader.min.js"></script>
+  <script>
+    function initWidget() {
+      if (window.WithinWidget) {
+        window.WithinWidget.init({
+          mode: 'embed',
+          practiceSlug: 'dev-clinic-weqegh',
+          widgetUrl: 'https://widgets.staging.withinehr.com',
+          containerId: 'appointment-widget'
+        });
+      } else {
+        setTimeout(initWidget, 50);
+      }
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initWidget);
+    } else {
+      initWidget();
+    }
+  </script>
+</body>
+</html>

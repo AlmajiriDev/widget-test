@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Widget – New Page</title>
+</head>
+<body>
+  <h1>Book on New Page</h1>
+  <button id="open-btn" type="button">Book Appointment</button>
+
+  <script src="https://widgets.staging.withinehr.com/loader.min.js"></script>
+  <script>
+    function openPage() {
+      if (window.WithinWidget) {
+        window.WithinWidget.init({
+          mode: 'page',
+          practiceSlug: 'dev-clinic-weqegh',
+          widgetUrl: 'https://widgets.staging.withinehr.com'
+        });
+      } else {
+        setTimeout(openPage, 50);
+      }
+    }
+    document.getElementById('open-btn').addEventListener('click', openPage);
+  </script>
+</body>
+</html>

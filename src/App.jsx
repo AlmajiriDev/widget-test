@@ -1,22 +1,26 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 function App() {
   const [isLoaded, setIsLoaded] = useState(false);
+  const embedInitializedRef = useRef(false);
 
   // Accessing Vite environment variables
   const practiceSlug = import.meta.env.VITE_WITHIN_PRACTICE_SLUG;
   const widgetUrl = import.meta.env.VITE_WITHIN_WIDGET_URL;
 
   useEffect(() => {
-    // 1. Inject the loader script
+    // Avoid double init (e.g. React Strict Mode runs effect twice in dev)
+    if (embedInitializedRef.current) return;
+
     const script = document.createElement('script');
     script.src = `${widgetUrl}/loader.min.js`;
     script.async = true;
     document.body.appendChild(script);
 
     script.onload = () => {
-      // 2. Initialize the inline embed once script is ready
+      if (embedInitializedRef.current) return;
       if (window.WithinWidget) {
+        embedInitializedRef.current = true;
         window.WithinWidget.init({
           mode: 'embed',
           practiceSlug: practiceSlug,
@@ -29,8 +33,10 @@ function App() {
     };
 
     return () => {
-      // Cleanup: remove script if component unmounts
-      document.body.removeChild(script);
+      // Only remove script if we never initialized (real unmount)
+      if (!embedInitializedRef.current && script.parentNode) {
+        document.body.removeChild(script);
+      }
     };
   }, [practiceSlug, widgetUrl]);
 

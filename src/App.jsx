@@ -63,7 +63,7 @@ function App() {
           boxShadow: '0 2px 10px rgba(0,0,0,0.1)',
         }}
       >
-        <h1>Dev Clinic Special Patient Portal</h1>
+        <h1>Dev Clinic Special ReactJs Patient Portal </h1>
         <p>Welcome! Please use the options below to book your appointment.</p>
 
         <div style={{ marginBottom: '20px' }}>
